@@ -1,0 +1,129 @@
+{
+  "discs": [
+    {
+      "id": 1,
+      "title": "SUMMER SPLASH",
+      "art": "memory_01.png",
+      "video": "video/memory_01.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_01_laughter.mp3",
+          "volume": 0.25
+        },
+        {
+          "file": "audio/sfx_01_water.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "LITTLE TOY BOX",
+      "art": "memory_02.png",
+      "video": "video/memory_02.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_02_marble.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "POCKET WORLD",
+      "art": "memory_03.png",
+      "video": "video/memory_03.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_03_musicbox.mp3",
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "CHASING THE WIND",
+      "art": "memory_04.png",
+      "video": "video/memory_04.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_04_birds.mp3",
+          "volume": 0.5
+        },
+        {
+          "file": "audio/sfx_04_wind.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "PAPER WISHES",
+      "art": "memory_05.png",
+      "video": "video/memory_05.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_05_bubble.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "CANDY PLAYLAND",
+      "art": "memory_06.png",
+      "video": "video/memory_06.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_06_squeaky_toy.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "BOTTLED STARS",
+      "art": "memory_07.png",
+      "video": "video/memory_07.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_07_star_shake.mp3",
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "PUZZLE DAYS",
+      "art": "memory_08.png",
+      "video": "video/memory_08.mp4",
+      "sfx": [
+        {
+          "file": "audio/sfx_08_rubik.mp3",
+          "volume": 0.3
+        }
+      ]
+    }
+  ],
+  "frame": "CD_Frame.png",
+  "overlay": "disc_overlay.png",
+  "bgm": {
+    "file": "audio/bgm.mp3",
+    "volume": 0.1
+  },
+  "idle": [
+    {
+      "file": "audio/Jiayou.mp3",
+      "volume": 0.5
+    },
+    {
+      "file": "audio/Pengyou.mp3",
+      "volume": 0.5
+    },
+    {
+      "file": "audio/Shuaige.mp3",
+      "volume": 0.5
+    }
+  ],
+  "idleInterval": 120
+}
