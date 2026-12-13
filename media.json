@@ -107,6 +107,7 @@
   ],
   "frame": "CD_Frame.png",
   "overlay": "disc_overlay.png",
+  "videoRevision": "faststart-1",
   "bgm": {
     "file": "audio/bgm.mp3",
     "volume": 0.1
