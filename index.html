@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#121014">
 <link rel="icon" href="data:,">
 <title>CHILDHOOD — MEMORY DISC SYSTEM</title>
-  <script type="module" crossorigin src="./assets/index-Dy35Iiu8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B6MvsH0i.css">
+  <script type="module" crossorigin src="./assets/index-DUg9G6XU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CsFQAopN.css">
 </head>
 <body>
 <main id="cabinet">
   <section id="deck" class="player" aria-label="童年记忆光碟系统">
-    <div id="screen"><canvas id="scene" aria-label="互动光盘画面"></canvas></div>
+    <div id="screen"><canvas id="scene" tabindex="0" aria-label="互动光盘画面"></canvas></div>
     <img id="frame" alt="" hidden>
     <div id="brand"><strong>CHILDHOOD</strong><small>MEMORY DISC SYSTEM</small></div>
     <span id="player-model">CD-2000</span>
@@ -22,7 +22,7 @@
     <canvas id="spectrum" width="240" height="80" aria-label="实时音频频谱"></canvas>
     <button id="bgm" type="button" aria-label="播放背景音乐"><span aria-hidden="true"></span></button>
     <div id="progress" role="progressbar" aria-label="背景音乐进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-    <div id="welcome"><button id="enter" type="button">ENTER CHILDHOOD</button></div>
+    <div id="welcome"><button id="enter" type="button" disabled>开始体验 / ENTER CHILDHOOD</button></div>
     <div id="fatal" role="alert" hidden></div>
   </section>
   <nav aria-label="装置控制">
@@ -31,8 +31,70 @@
     <button id="reset" type="button">重置</button>
     <button id="camera" type="button">开启摄像头</button>
     <button id="fullscreen" type="button">全屏</button>
+    <button id="help" type="button">操作指南 / HOW TO PLAY</button>
   </nav>
+  <div id="touch-controls" aria-label="触摸控制">
+    <button type="button" data-action="LEFT" aria-label="上一张"><span aria-hidden="true">‹</span>上一张</button>
+    <button type="button" data-action="RIGHT" aria-label="下一张"><span aria-hidden="true">›</span>下一张</button>
+    <button type="button" data-action="UP"><span aria-hidden="true">↑</span>取出</button>
+    <button id="disc-play" type="button" data-action="DISC_PLAY">播放光盘</button>
+    <button type="button" data-action="DOWN"><span aria-hidden="true">↓</span>放回</button>
+    <button id="touch-bgm" type="button" data-action="BGM_TOGGLE">播放音乐</button>
+  </div>
+  <p id="state-tip" aria-live="polite"></p>
+  <div id="loading" role="status"><span id="loading-text">正在连接记忆系统 / Connecting</span><button id="retry" type="button" hidden>重试 / Retry</button></div>
+  <aside id="rotate-tip" hidden><div><strong>旋转屏幕，开启童年记忆。</strong><br>建议使用手机或平板横屏体验，以获得更完整的视觉与交互效果。<br><small lang="en">Rotate your device for a better experience.</small></div><button id="rotate-dismiss" type="button">继续竖屏</button></aside>
   <p id="message" role="status" hidden></p>
+  <section id="instructions" class="info-panel" tabindex="-1">
+    <h2>操作指南 <span lang="en">HOW TO PLAY</span></h2>
+    <div class="guide-grid">
+      <article class="keyboard-guide"><h3>键盘操作 <span lang="en">KEYBOARD</span></h3>
+        <ul>
+          <li><kbd>←</kbd> <kbd>→</kbd> 切换光盘 <small lang="en">Previous / next disc</small></li>
+          <li><kbd>↑</kbd> 取出光盘 <small lang="en">Take out disc</small></li>
+          <li><kbd>Space</kbd> 就绪后播放或停止旋转 <small lang="en">Play / stop a ready disc</small></li>
+          <li><kbd>↓</kbd> 放回光盘 <small lang="en">Put disc back</small></li>
+          <li><kbd>B</kbd> 独立控制背景音乐 <small lang="en">Toggle background music</small></li>
+          <li><kbd>R</kbd> 重置系统 <small lang="en">Reset the system</small></li>
+        </ul>
+      </article>
+      <article class="touch-guide"><h3>触摸操作 <span lang="en">TOUCH</span></h3>
+        <ul>
+          <li><span class="motion" aria-hidden="true">↔</span> 左右滑动换碟 <small lang="en">Swipe left or right to switch</small></li>
+          <li><span class="motion" aria-hidden="true">↑</span> 向上滑动取出 <small lang="en">Swipe up to take out</small></li>
+          <li><span class="motion" aria-hidden="true">◎</span> 点中央取出、播放或停止 <small lang="en">Tap center to take out, play or stop</small></li>
+          <li><span class="motion" aria-hidden="true">◉</span> 点侧面光盘选择 <small lang="en">Tap a side disc to select it</small></li>
+          <li><span class="motion" aria-hidden="true">↓</span> 向下滑动或按放回 <small lang="en">Swipe down or tap Return</small></li>
+          <li><span aria-hidden="true">♫</span> 点音乐按钮控制背景音乐 <small lang="en">Tap Music to toggle background music</small></li>
+        </ul>
+      </article>
+      <article><h3>摄像头手势 <span lang="en">GESTURE</span></h3>
+        <p>点击「开启摄像头」并授权后可用。<small lang="en">Enable the camera and grant access to use gestures.</small></p>
+        <ul>
+          <li><span class="motion" aria-hidden="true">↔</span> 食指左右滑动换碟 <small lang="en">Move an extended index finger sideways</small></li>
+          <li><span class="motion" aria-hidden="true">↑</span> 手部向上移动取出 <small lang="en">Move hand up to take out</small></li>
+          <li><span aria-hidden="true">✋︎</span> 展开手掌播放记忆 <small lang="en">Open palm to play a memory</small></li>
+          <li><span aria-hidden="true">✊︎</span> 握拳停止旋转 <small lang="en">Close fist to stop rotation</small></li>
+          <li><span class="motion" aria-hidden="true">↓</span> 手部向下移动放回 <small lang="en">Move hand down to return</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section id="credits" class="info-panel" aria-label="制作团队">
+    <p class="credits-name">CHILDHOOD<span>MEMORY DISC SYSTEM</span></p>
+    <p>童年 · 记忆光碟系统</p>
+    <h2>制作团队 <span lang="en">CREDITS</span></h2>
+    <dl id="credit-members"></dl>
+    <p>学校 <span id="credit-school">广州美术学院</span> · 专业 <span id="credit-program">科技艺术</span></p>
+  </section>
+  <dialog id="guide-dialog" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">HOW TO PLAY <span>操作指南</span></h2>
+    <p class="intro-keyboard"><kbd>←</kbd> <kbd>→</kbd> 选碟，<kbd>↑</kbd> 取出，<kbd>Space</kbd> 播放。<small lang="en">Select a disc, take it out, then play.</small></p>
+    <p class="intro-touch">左右滑动选碟。点击中央光盘取出，就绪后再次点击播放。<small lang="en">Swipe to select. Tap the center to take out, then tap to play.</small></p>
+    <p class="intro-touch rotate-suggestion">建议横屏体验。<small lang="en">Rotate your device for a better experience.</small></p>
+    <div class="dialog-actions"><button id="guide-start" type="button">开始体验</button><button id="guide-full" type="button">查看完整指南</button><button id="guide-skip" type="button">跳过</button></div>
+  </dialog>
+  <details id="diagnostics" class="info-panel" hidden><summary>显示诊断 / Rendering diagnostics</summary><pre id="diagnostic-log"></pre><button id="diagnostic-copy" type="button">复制诊断</button> <button id="retry-renderer" type="button">重新检测 WebGL</button></details>
   <div id="debug" hidden><output id="gesture"></output></div>
 </main>
 </body>
